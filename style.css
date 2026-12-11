@@ -65,3 +65,75 @@ body:has(dialog[open]){overflow:hidden}
   dialog{width:100%;max-width:100%;max-height:100dvh}.viewer-caption{gap:1rem;padding:1.15rem}.viewer-bar{padding-inline:1rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawing,.expand{transition:none}}
+
+/* The section supplies scroll distance while the drawing remains in view. */
+.assembly {
+  --deck: 0;
+  --frame: 0;
+  --roof: 0;
+  border-block: 1px solid var(--line);
+  background: #e9ede3;
+}
+.assembly-inner {
+  display: grid;
+  grid-template-columns: minmax(13rem, .72fr) minmax(0, 1.8fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 4rem);
+  padding: clamp(1.5rem, 3.5vw, 4rem);
+}
+.assembly.is-moving::after { content: ''; display: block; height: 96svh; }
+.assembly.is-moving .assembly-inner { position: sticky; top: var(--pin-top); }
+.assembly-copy h2, .gallery-title {
+  font: 400 clamp(3.2rem, 5.4vw, 6.3rem)/.99 var(--serif);
+  letter-spacing: -.035em;
+}
+.assembly-copy h2 { margin: 1.2rem 0 .9rem; }
+.assembly-copy em, .gallery-title em { font-weight: 400; }
+.assembly-note { margin-top: 1.4rem; max-width: 28ch; color: var(--quiet); }
+.scroll-cue { margin-top: 1.8rem; font-size: .875rem; }
+.scroll-cue::before {
+  content: ''; display: inline-block; width: .5rem; height: .5rem;
+  border: solid currentColor; border-width: 0 1px 1px 0;
+  transform: translateY(-.15rem) rotate(45deg); margin-right: .7rem;
+}
+.assembly-plate { margin: 0; min-width: 0; }
+.assembly-drawing { display: block; width: 100%; height: auto; max-height: 52svh; }
+.deck-layer  { transform: translateY(calc(-20px * var(--deck))); }
+.frame-layer { transform: translateY(calc(-63px * var(--frame))); }
+.roof-layer  { transform: translateY(calc(-102px * var(--roof))); }
+.assembly-plate figcaption {
+  display: flex; justify-content: space-between; gap: .6rem;
+  align-items: center; padding: .6rem 0; border-top: 1px solid #9da89b; font-size: .85rem;
+}
+.assembly-plate figcaption a {
+  text-decoration: underline; text-underline-offset: .22em;
+  padding: .4rem 0;
+}
+.parts { display: none; }
+.is-moving .parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .65rem; }
+.parts span { position: relative; padding-top: .4rem; font-size: .75rem; color: var(--quiet); }
+.parts span::before, .parts span::after {
+  content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: #bdc8ba;
+}
+.parts span::after { background: #536d59; transform-origin: left; }
+.parts span:nth-child(1)::after { transform: scaleX(calc(1 - var(--deck))); }
+.parts span:nth-child(2)::after { transform: scaleX(calc(1 - var(--frame))); }
+.parts span:nth-child(3)::after { transform: scaleX(calc(1 - var(--roof))); }
+.gallery-title { margin: clamp(3rem, 6vw, 6rem) 0 2rem; }
+.gallery { row-gap: clamp(2.6rem, 4vw, 4.5rem); }
+.drawing.technical { aspect-ratio: 720 / 440; }
+@media (max-width: 700px) {
+  .assembly-inner { grid-template-columns: 1fr; gap: .45rem; padding: 1.2rem .9rem; }
+  .assembly-copy h2 { font-size: clamp(2.55rem, 8vw, 3.4rem); margin: .55rem 0 .35rem; }
+  .assembly-copy br { display: none; }
+  .assembly-copy em { margin-left: .12em; }
+  .assembly-note { margin-top: .55rem; max-width: 45ch; }
+  .scroll-cue { margin-top: .55rem; }
+  .gallery-title { margin-bottom: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .assembly.is-moving::after { display: none; }
+  .assembly.is-moving .assembly-inner { position: static; }
+  .assembly-drawing use { transform: none; }
+  .scroll-cue, .is-moving .parts { display: none; }
+}
