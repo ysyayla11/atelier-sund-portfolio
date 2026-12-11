@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f3">
+  <meta name="description" content="Atelier Sund is a concept architecture portfolio. Explore two original drawings of small timber buildings on the Norwegian coast.">
+  <title>Atelier Sund — Coastal studies</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+  <header class="masthead wrap" id="top">
+    <a class="brand" href="#top" aria-label="Atelier Sund, back to top"><img src="assets/mark.svg" width="37" height="37" alt="">Atelier Sund</a>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#studio">Studio</a></nav>
+  </header>
+  <main class="wrap">
+    <section id="work" aria-labelledby="work-title">
+      <div class="intro">
+        <div><p class="eyebrow"><span class="rule"></span>Selected work <span class="divider">/</span> 2026</p>
+        <h1 id="work-title">Coastal <em>studies</em></h1></div>
+        <p class="intro-copy">Two drawings of small timber buildings along the Norwegian shore.</p>
+      </div>
+      <div class="gallery">
+        <article class="project" id="skerry-house">
+          <a class="project-link" href="assets/skerry-house.webp" aria-label="View drawing and project notes for Skerry House">
+            <div class="sheet"><img class="drawing" src="assets/skerry-house.webp" srcset="assets/skerry-house-small.webp 768w, assets/skerry-house.webp 1536w" sizes="(max-width: 700px) 94vw, 55vw" fetchpriority="high" width="1536" height="1024" alt="Pencil and ink perspective of a low timber cabin on a rocky shoreline, framed by windswept pines."><span class="expand" aria-hidden="true">+</span></div>
+            <div class="caption"><div><p class="location">Hvaler, Norway</p><h2>Skerry House</h2></div><span class="kind">Cabin</span></div>
+          </a>
+          <p class="notes" hidden>A low roof follows the line of the granite outcrop. The living space opens onto a sheltered deck, close enough to the rock for the two surfaces to read as a single terrace.</p>
+        </article>
+        <article class="project" id="tidal-sauna">
+          <a class="project-link" href="assets/tidal-sauna.webp" aria-label="View drawing and project notes for Tidal Sauna">
+            <div class="sheet"><img class="drawing" src="assets/tidal-sauna.webp" srcset="assets/tidal-sauna-small.webp 768w, assets/tidal-sauna.webp 1536w" sizes="(max-width: 700px) 94vw, 38vw" width="1536" height="1024" alt="Ink study of a gabled timber sauna at the end of a pier, with still water and distant mountains."><span class="expand" aria-hidden="true">+</span></div>
+            <div class="caption"><div><p class="location">Hardanger, Norway</p><h2>Tidal Sauna</h2></div><span class="kind">Bathing house</span></div>
+          </a>
+          <p class="notes" hidden>A narrow pier sets the pace of the approach. At its end, a small gabled room frames a single view across the fjord. Vertical boards give the building a dark outline against the water.</p>
+        </article>
+      </div>
+    </section>
+    <section id="studio" class="studio" aria-labelledby="studio-title">
+      <h2 class="eyebrow" id="studio-title"><span class="rule"></span>Studio note</h2>
+      <div><p class="statement">One building rests on granite.<br>The other steps out over water.</p>
+      <p class="body-copy">Atelier Sund is a fictional architecture studio. These two unbuilt studies explore how the same material, timber, can take a different form at the edge of a rock shelf and at the end of a pier.</p></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Atelier Sund</span><span>Portfolio concept · 2026</span></footer>
+  <dialog aria-labelledby="drawing-title">
+    <div class="viewer-bar"><span class="eyebrow">Drawing study</span><button class="close" type="button" autofocus>Close <span aria-hidden="true">×</span></button></div>
+    <img class="viewer-image" alt="">
+    <div class="viewer-caption"><div><p class="location"></p><h2 id="drawing-title"></h2></div><p class="viewer-notes"></p></div>
+  </dialog>
+</body>
+</html>
