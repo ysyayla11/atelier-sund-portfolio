@@ -2,11 +2,13 @@
 
 [Åpne porteføljen](https://ysyayla11.github.io/atelier-sund-portfolio/)
 
-Et porteføljekonsept for Silje Østhus Johansen med fem studier av små trebygg langs norskekysten. Hver tegning settes sammen i tre trinn når du ruller nedover. Du kan også hoppe til et prosjekt eller åpne den ferdige tegningen. Med redusert bevegelse vises alle tegningene ferdig satt sammen.
+Et porteføljekonsept for Silje Østhus Johansen med fem studier av små trebygg langs norskekysten. Hvert prosjekt vises i plan, snitt og fasade. Rull for å samle tegningslagene, velg en visning eller åpne den forstørrede tegningen. Besøkende med redusert bevegelse får se de ferdige tegningene direkte.
+
+[Last ned tegningssettet med fem ark i A3-format](https://ysyayla11.github.io/atelier-sund-portfolio/tegningssett.pdf)
 
 ## Redigering
 
-Prosjektnavn, beskrivelser og alternativ tekst ligger i `index.html`. De fem tegningene ligger som separate SVG-filer i `assets/`. Hvert trinn bruker en navngitt gruppe i tegningen. Nettstedet bruker HTML, CSS og JavaScript. GitHub Pages publiserer fra roten av `main`-grenen.
+Prosjekttekstene og de 15 SVG-tegningene ligger i `index.html`. Tegningsvelgeren, forstørrelsen og rullebevegelsen styres av `portfolio.js` og `style.css`. PDF-utgaven ligger i `tegningssett.pdf`. GitHub Pages publiserer fra roten av `main`-grenen.
 
 ## Referanser
 

@@ -1,21 +1,27 @@
 const dialog = document.querySelector('dialog');
-const image = dialog.querySelector('.viewer-image');
-
-for (const link of document.querySelectorAll('.finished')) {
-  link.addEventListener('click', (event) => {
-    if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+const drawingNames = ['Plan','Snitt A–A','Fasade mot fjorden'];
+for (const project of document.querySelectorAll('.assembly')) {
+  const switches = [...project.querySelectorAll('[data-mode]')];
+  const drawings = [...project.querySelectorAll('.drawing-view')];
+  for (const button of switches) {
+    button.addEventListener('click', () => {
+      const index = Number(button.dataset.mode);
+      for (const option of switches) option.setAttribute('aria-pressed', String(option === button));
+      drawings.forEach((view,i) => view.hidden = i !== index);
+      project.querySelector('.view-name').textContent = drawingNames[index];
+    });
+  }
+  project.querySelector('.finished').addEventListener('click', event => {
+    if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const project = link.closest('.assembly');
-    image.src = link.href;
-    image.alt = project.querySelector('.assembly-drawing title').textContent;
-    dialog.querySelector('h2').textContent = project.querySelector('h2').textContent;
-    dialog.querySelector('.location').textContent = project.querySelector('.location').textContent;
-    dialog.querySelector('.viewer-notes').textContent = project.querySelector('.assembly-note').textContent;
+    const visible = drawings.find(view => !view.hidden);
+    dialog.querySelector('.viewer-art').replaceChildren(visible.querySelector('svg').cloneNode(true));
+    dialog.querySelector('h2').textContent = project.querySelector('h2').textContent + ' · ' + drawingNames[Number(visible.dataset.view)];
+    dialog.querySelector('.viewer-notes').textContent = JSON.parse(project.dataset.descriptions)[Number(visible.dataset.view)];
     dialog.showModal();
-    dialog.scrollTop = 0;
+    dialog.scrollTop=0;
   });
 }
-
 dialog.querySelector('.close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (event) => {
   if (event.target !== dialog) return;
