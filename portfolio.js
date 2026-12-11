@@ -54,7 +54,6 @@ function drawStudies() {
       const eased = local * local * (3 - 2 * local);
       element.style.setProperty('--' + name, 1 - eased);
     });
-    element.classList.toggle('complete', progress === 1);
   }
 }
 
@@ -75,7 +74,6 @@ function sizeStudies() {
     element.style.setProperty('--pin-top', study.pinTop + 'px');
     if (reducedMotion.matches) {
       for (const name of steps) element.style.removeProperty('--' + name);
-      element.classList.add('complete');
     }
   }
   drawStudies();

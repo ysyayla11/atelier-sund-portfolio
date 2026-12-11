@@ -128,14 +128,9 @@ body:has(dialog[open]){overflow:hidden}
 .study-index { display: flex; flex-wrap: wrap; gap: .2rem clamp(1rem, 2.7vw, 3rem); margin: 0 0 1.2rem; border-top: 1px solid var(--line); padding-top: .4rem; }
 .study-index a { font-size: .9rem; }
 .assembly + .assembly { margin-top: clamp(2.5rem, 5vw, 5rem); }
-.ink-study { background: #f0eee6; }
-.ink-study .assembly-drawing { background: #faeed8; max-height: 53svh; }
-.ink-study .registration { opacity: 1; }
-.ink-study.is-moving:not(.complete) .registration { opacity: .12; }
-.ink-study:not(.is-moving) .layer, .ink-study.complete .layer { visibility: hidden; }
-.ink-study .layer-one { transform: translateY(calc(17px * var(--one))); opacity: calc(1 - .32 * var(--one)); }
-.ink-study .layer-two { transform: translateY(calc(-44px * var(--two))); opacity: calc(1 - .30 * var(--two)); }
-.ink-study .layer-three { transform: translateY(calc(-100px * var(--three))); opacity: calc(1 - .22 * var(--three)); }
+#skerry-house .layer-one, #tidal-sauna .layer-one { transform: translateY(calc(16px * var(--one))); }
+#skerry-house .layer-two, #tidal-sauna .layer-two { transform: translateY(calc(-30px * var(--two))); }
+#skerry-house .layer-three, #tidal-sauna .layer-three { transform: translateY(calc(-72px * var(--three))); }
 #lee-shelter .layer-one, #court-house .layer-one { transform: translateY(calc(14px * var(--one))); opacity: calc(1 - .5 * var(--one)); }
 #lee-shelter .layer-two { transform: translateY(calc(-23px * var(--two))); }
 #lee-shelter .layer-three { transform: translateY(calc(-60px * var(--three))); }
