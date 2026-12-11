@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" role="img" aria-labelledby="title description">
-  <title id="title">Tidal Sauna</title>
-  <desc id="description">Gable-front drawing of a timber sauna with one square window on a narrow fjord pier.</desc>
+<svg xml:lang="nb" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" role="img" aria-labelledby="title description">
+  <title id="title">Badstue ved fjorden</title>
+  <desc id="description">Skråtegning av ei badstue med saltak og vindu i gavlen, ytterst på ei smal brygge.</desc>
   <g id="pier" stroke-linecap="round" stroke-linejoin="round">
     <polyline points="32.0,250.0 88.0,237.0 128.0,243.0 186.0,217.0 226.0,223.0 271.0,207.0 327.0,220.0 388.0,217.0 445.0,194.0 486.0,205.0 528.0,193.0 584.0,212.0 615.0,209.0 666.0,224.0" fill="none" stroke="#adbaaa" stroke-width="0.84"/>
     <polyline points="30.0,256.0 112.0,247.0 158.0,250.0 218.0,235.0 283.0,242.0" fill="none" stroke="#adbaaa" stroke-width="0.84"/>

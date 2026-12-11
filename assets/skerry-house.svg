@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" role="img" aria-labelledby="title description">
-  <title id="title">Skerry House</title>
-  <desc id="description">Oblique drawing of a low timber cabin and its deck on a granite shelf.</desc>
+<svg xml:lang="nb" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" role="img" aria-labelledby="title description">
+  <title id="title">Hytte på svaberget</title>
+  <desc id="description">Skråtegning av ei lav trehytte med terrasse på et svaberg.</desc>
   <g id="shore" stroke-linecap="round" stroke-linejoin="round">
     <polyline points="44.0,365.0 69.0,364.0" fill="none" stroke="#aab7a7" stroke-width="0.8"/>
     <polyline points="141.1,367.5 170.4,366.5" fill="none" stroke="#aab7a7" stroke-width="0.8"/>

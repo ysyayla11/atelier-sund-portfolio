@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-labelledby="title desc">
-<title id="title">Lee Shelter</title>
-<desc id="desc">Cross-section of a timber shelter, showing the folded roof, window, bench and foundations in the rock.</desc>
+<svg xml:lang="nb" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-labelledby="title desc">
+<title id="title">Ly for vinden</title>
+<desc id="desc">Tverrsnitt av et leskur med benk, glassvegg og gulv på korte støtter over berget.</desc>
 <rect x="0" y="0" width="720" height="440" fill="#f2f1e8" stroke="#36463f" stroke-width="0" />
 <g id="section" stroke="#36463f" stroke-linejoin="round" stroke-linecap="round">
 <g id="rock" stroke="#36463f" stroke-linecap="round" stroke-linejoin="round"><polygon points="5.0,323.0 59.0,319.0 102.0,304.0 152.0,304.0 205.0,291.0 321.0,297.0 384.0,285.0 441.0,288.0 493.0,276.0 560.0,284.0 617.0,272.0 672.0,278.0 716.0,271.0 716.0,366.0 5.0,366.0" fill="#e0dece" stroke="none" stroke-width="0" />

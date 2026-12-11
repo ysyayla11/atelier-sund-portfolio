@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 460" role="img" aria-labelledby="title desc">
-<title id="title">Slipway Boathouse</title>
-<desc id="desc">An axonometric drawing of a pitched roof on five timber frames, supported by a plank deck on piles.</desc>
+<svg xml:lang="nb" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 460" role="img" aria-labelledby="title desc">
+<title id="title">Naust på pæler</title>
+<desc id="desc">Et naust med saltak på fem trerammer. Et plankegulv hviler på korte pæler.</desc>
 <g id="piles" stroke="#36463f" stroke-linejoin="round" stroke-linecap="round">
 <polyline points="175.4,325.1 186.5,321.4" fill="none" stroke="#a1af9e" stroke-width="0.8569167173863566"/>
 <polyline points="394.5,349.3 419.4,341.2" fill="none" stroke="#a1af9e" stroke-width="0.5917720319776365"/>

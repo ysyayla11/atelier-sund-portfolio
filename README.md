@@ -1,15 +1,15 @@
-# Atelier Sund
+# Silje Østhus Johansen – Langs kysten
 
-[Open the portfolio](https://ysyayla11.github.io/atelier-sund-portfolio/)
+[Åpne porteføljen](https://ysyayla11.github.io/atelier-sund-portfolio/)
 
-A mobile-friendly architecture portfolio for a fictional Norwegian practice. Five unbuilt timber studies. Each project assembles in three stages as you scroll. Use the project index to jump to a study, or open its finished drawing. Reduced-motion visitors see all five completed drawings immediately.
+Et porteføljekonsept for Silje Østhus Johansen med fem studier av små trebygg langs norskekysten. Hver tegning settes sammen i tre trinn når du ruller nedover. Du kan også hoppe til et prosjekt eller åpne den ferdige tegningen. Med redusert bevegelse vises alle tegningene ferdig satt sammen.
 
-## Editing
+## Redigering
 
-Edit the project titles, descriptions and alternative text in `index.html`. All five drawings are standalone SVG files in `assets/`. Each page illustration references named groups in the corresponding drawing. CSS transforms assemble those groups in three scroll stages. The site uses plain HTML, CSS and JavaScript. GitHub Pages serves the root of the main branch.
+Prosjektnavn, beskrivelser og alternativ tekst ligger i `index.html`. De fem tegningene ligger som separate SVG-filer i `assets/`. Hvert trinn bruker en navngitt gruppe i tegningen. Nettstedet bruker HTML, CSS og JavaScript. GitHub Pages publiserer fra roten av `main`-grenen.
 
-## Design references
+## Referanser
 
-[Lund Hagem’s work index](https://www.lundhagem.no/work) informed the concise project captions. [Atelier Oslo’s portfolio](https://atelieroslo.no/) treats drawings and unbuilt projects as work in their own right. The artwork here was generated specifically for this concept.
+De korte prosjekttekstene er inspirert av prosjektoversikten til [Lund Hagem](https://www.lundhagem.no/work). [Atelier Oslo](https://atelieroslo.no/) viser hvordan tegninger og urealiserte prosjekter kan presenteres i en portefølje. Tegningene her er laget for dette konseptet.
 
-Instrument Serif and DM Sans are self-hosted. Their Open Font Licenses are in `assets/fonts/`.
+Skriftene Instrument Serif og DM Sans lastes fra nettstedet. Lisensene ligger i `assets/fonts/`.

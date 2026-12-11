@@ -41,12 +41,21 @@ function drawStudies() {
   frameRequest = 0;
   if (reducedMotion.matches) return;
   const viewport = document.documentElement.clientHeight;
+  const scrollLimit = document.scrollingElement.scrollHeight - viewport;
+  const scrollPosition = window.scrollY;
   for (const study of studies) {
     const {element, panel, pinned, pinTop} = study;
     const bounds = element.getBoundingClientRect();
-    const progress = clamp(pinned
-      ? (pinTop - bounds.top) / Math.max(1, element.offsetHeight - panel.offsetHeight - 2)
-      : (viewport * .8 - bounds.top) / Math.max(1, bounds.height * .75));
+    const top = scrollPosition + bounds.top;
+    const start = top - (pinned ? pinTop : viewport * .8);
+    const distance = pinned ? element.offsetHeight - panel.offsetHeight - 2 : bounds.height * .75;
+    const end = Math.min(start + distance, scrollLimit);
+    // On tall screens the footer can enter view before the last panel unpins.
+    // Start earlier if necessary, and leave time to see the assembled floor plan.
+    const last = study === studies[studies.length - 1];
+    const from = last ? Math.max(0, Math.min(start, end - viewport * .35)) : start;
+    const finish = last ? end - Math.max(0, end - from) * .12 : end;
+    const progress = finish > from ? clamp((scrollPosition - from) / (finish - from)) : 1;
     if (progress === study.lastProgress) continue;
     study.lastProgress = progress;
     steps.forEach((name, index) => {
