@@ -8,8 +8,8 @@
   <title>Atelier Sund — Coastal studies</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=assembly">
-  <script src="portfolio.js?v=assembly" defer></script>
+  <link rel="stylesheet" href="style.css?v=three-steps">
+  <script src="portfolio.js?v=three-steps" defer></script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
@@ -24,60 +24,126 @@
         <h1 id="work-title">Coastal <em>studies</em></h1></div>
         <p class="intro-copy">Five timber studies along the Norwegian shore, from a single roof frame to a sheltered court.</p>
       </div>
-      <section class="assembly" id="slipway" aria-labelledby="assembly-title">
+      <nav class="study-index" aria-label="Jump to a study"><a href="#skerry-house">Skerry House</a><a href="#tidal-sauna">Tidal Sauna</a><a href="#slipway">Slipway Boathouse</a><a href="#lee-shelter">Lee Shelter</a><a href="#court-house">Courtyard House</a></nav>
+      <article class="assembly ink-study" id="skerry-house" aria-labelledby="skerry-house-heading">
         <div class="assembly-inner">
           <div class="assembly-copy">
-            <p class="eyebrow"><span class="rule"></span>Assembly study</p>
-            <h2 id="assembly-title">Slipway<br> <em>Boathouse</em></h2>
+            <p class="eyebrow"><span class="rule"></span>Perspective study</p>
+            <h2 id="skerry-house-heading">Skerry <em>House</em></h2>
+            <p class="location">Hvaler, Norway</p>
+            <p class="assembly-note">A low roof follows the granite outcrop. The living space opens onto a sheltered deck at the edge of the rock.</p>
+            <p class="scroll-cue" hidden>Scroll to assemble</p>
+          </div>
+          <figure class="assembly-plate">
+            <svg class="assembly-drawing" viewBox="0 0 1536 1024" role="img" aria-labelledby="skerry-house-description">
+              <title id="skerry-house-description">A low timber cabin on a rocky shoreline, framed by windswept pines.</title>
+              <defs>
+                <image id="skerry-house-ink" width="1536" height="1024" href="assets/skerry-house.webp"/>
+                <mask id="skerry-house-site" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="white"/><path d="M165 470 L232 315 L1202 497 L1199 624 L1110 632 L1027 646 L962 656 L600 675 L489 672 L167 669 Z" fill="black"/><path d="M120 451 L232 290 L439 332 L439 286 Q424 277 447 275 Q469 273 471 282 L466 285 L466 338 L1222 487 L1218 498 L1202 497 L232 315 L165 474 L122 469 Z" fill="black"/></mask>
+                <clipPath id="skerry-house-wall"><path d="M165 470 L232 315 L1202 497 L1199 624 L1110 632 L1027 646 L962 656 L600 675 L489 672 L167 669 Z"/></clipPath>
+                <clipPath id="skerry-house-roof"><path d="M120 451 L232 290 L439 332 L439 286 Q424 277 447 275 Q469 273 471 282 L466 285 L466 338 L1222 487 L1218 498 L1202 497 L232 315 L165 474 L122 469 Z"/></clipPath>
+              </defs>
+              <use class="registration" href="#skerry-house-ink"/>
+              <g class="layer layer-one"><use href="#skerry-house-ink" mask="url(#skerry-house-site)"/></g>
+              <g class="layer layer-two"><use href="#skerry-house-ink" clip-path="url(#skerry-house-wall)"/></g>
+              <g class="layer layer-three"><use href="#skerry-house-ink" clip-path="url(#skerry-house-roof)"/></g>
+            </svg>
+            <figcaption><span>Coastal cabin</span><a class="finished" href="assets/skerry-house.webp">View finished drawing</a></figcaption>
+            <ol class="parts" aria-label="Drawing sequence"><li>Granite shore</li><li>Timber walls</li><li>Roof</li></ol>
+          </figure>
+        </div>
+      </article>
+      <article class="assembly ink-study" id="tidal-sauna" aria-labelledby="tidal-sauna-heading">
+        <div class="assembly-inner">
+          <div class="assembly-copy">
+            <p class="eyebrow"><span class="rule"></span>Perspective study</p>
+            <h2 id="tidal-sauna-heading">Tidal <em>Sauna</em></h2>
+            <p class="location">Hardanger, Norway</p>
+            <p class="assembly-note">A narrow pier sets the pace of the approach. At its end, a single window frames the water from the warmth of the sauna.</p>
+            <p class="scroll-cue" hidden>Scroll to assemble</p>
+          </div>
+          <figure class="assembly-plate">
+            <svg class="assembly-drawing" viewBox="0 0 1536 1024" role="img" aria-labelledby="tidal-sauna-description">
+              <title id="tidal-sauna-description">A gabled timber sauna on a pier, with still water and distant mountains.</title>
+              <defs>
+                <image id="tidal-sauna-ink" width="1536" height="1024" href="assets/tidal-sauna.webp"/>
+                <mask id="tidal-sauna-site" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="white"/><path d="M493 462 L758 145 L1026 460 L1117 503 L1117 667 L1013 727 L493 727 Z" fill="black"/><path d="M468 451 L755 110 L762 115 L937 257 L1134 497 L1128 506 L1117 503 L1026 460 L758 145 L493 464 L481 468 Z" fill="black"/></mask>
+                <clipPath id="tidal-sauna-wall"><path d="M493 462 L758 145 L1026 460 L1117 503 L1117 667 L1013 727 L493 727 Z"/></clipPath>
+                <clipPath id="tidal-sauna-roof"><path d="M468 451 L755 110 L762 115 L937 257 L1134 497 L1128 506 L1117 503 L1026 460 L758 145 L493 464 L481 468 Z"/></clipPath>
+              </defs>
+              <use class="registration" href="#tidal-sauna-ink"/>
+              <g class="layer layer-one"><use href="#tidal-sauna-ink" mask="url(#tidal-sauna-site)"/></g>
+              <g class="layer layer-two"><use href="#tidal-sauna-ink" clip-path="url(#tidal-sauna-wall)"/></g>
+              <g class="layer layer-three"><use href="#tidal-sauna-ink" clip-path="url(#tidal-sauna-roof)"/></g>
+            </svg>
+            <figcaption><span>Bathing house</span><a class="finished" href="assets/tidal-sauna.webp">View finished drawing</a></figcaption>
+            <ol class="parts" aria-label="Drawing sequence"><li>Pier</li><li>Timber walls</li><li>Gabled roof</li></ol>
+          </figure>
+        </div>
+      </article>
+      <article class="assembly line-study" id="slipway" aria-labelledby="slipway-heading">
+        <div class="assembly-inner">
+          <div class="assembly-copy">
+            <p class="eyebrow"><span class="rule"></span>Construction axonometric</p>
+            <h2 id="slipway-heading">Slipway <em>Boathouse</em></h2>
             <p class="location">Smøla, Norway</p>
             <p class="assembly-note">Five timber frames carry a folded roof. An open bay faces the water, with a slatted screen at the sheltered end.</p>
             <p class="scroll-cue" hidden>Scroll to assemble</p>
           </div>
           <figure class="assembly-plate">
-            <svg class="assembly-drawing" viewBox="0 0 680 460" role="img" aria-labelledby="slipway-art-title slipway-art-desc">
-              <title id="slipway-art-title">Slipway Boathouse assembly drawing</title>
-              <desc id="slipway-art-desc">A plank deck fits over short piles, gabled timber frames rise from the deck, and a standing-seam roof caps the frame.</desc>
-              <use href="assets/slipway.svg#piles"/>
-              <use class="deck-layer" href="assets/slipway.svg#deck"/>
-              <use class="frame-layer" href="assets/slipway.svg#frame"/>
-              <use class="roof-layer" href="assets/slipway.svg#roof"/>
+            <svg class="assembly-drawing" viewBox="0 0 680 460" role="img" aria-labelledby="slipway-description">
+              <title id="slipway-description">A plank deck, gabled timber frames and a standing-seam roof on short piles.</title>
+              <use href="assets/slipway.svg?v=plates#piles"/><use class="layer layer-one" href="assets/slipway.svg?v=plates#deck"/>
+              <use class="layer layer-two" href="assets/slipway.svg?v=plates#frame"/>
+              <use class="layer layer-three" href="assets/slipway.svg?v=plates#roof"/>
             </svg>
-            <figcaption><span>Construction axonometric</span><a href="assets/slipway.svg">View finished drawing</a></figcaption>
-            <div class="parts" aria-hidden="true"><span>Deck</span><span>Frame</span><span>Roof</span></div>
+            <figcaption><span>Boathouse</span><a class="finished" href="assets/slipway.svg">View finished drawing</a></figcaption>
+            <ol class="parts" aria-label="Drawing sequence"><li>Deck</li><li>Frame</li><li>Roof</li></ol>
           </figure>
         </div>
-      </section>
-      <h2 class="gallery-title">Drawing <em>archive</em></h2>
-      <div class="gallery">
-        <article class="project" id="skerry-house">
-          <a class="project-link" href="assets/skerry-house.webp" aria-label="View drawing and project notes for Skerry House">
-            <div class="sheet"><img class="drawing" src="assets/skerry-house.webp" srcset="assets/skerry-house-small.webp 768w, assets/skerry-house.webp 1536w" sizes="(max-width: 700px) 94vw, 55vw" fetchpriority="high" width="1536" height="1024" alt="Pencil and ink perspective of a low timber cabin on a rocky shoreline, framed by windswept pines."><span class="expand" aria-hidden="true">+</span></div>
-            <div class="caption"><div><p class="location">Hvaler, Norway</p><h2>Skerry House</h2></div><span class="kind">Cabin</span></div>
-          </a>
-          <p class="notes" hidden>A low roof follows the line of the granite outcrop. The living space opens onto a sheltered deck, close enough to the rock for the two surfaces to read as a single terrace.</p>
-        </article>
-        <article class="project" id="tidal-sauna">
-          <a class="project-link" href="assets/tidal-sauna.webp" aria-label="View drawing and project notes for Tidal Sauna">
-            <div class="sheet"><img class="drawing" src="assets/tidal-sauna.webp" srcset="assets/tidal-sauna-small.webp 768w, assets/tidal-sauna.webp 1536w" sizes="(max-width: 700px) 94vw, 38vw" width="1536" height="1024" alt="Ink study of a gabled timber sauna at the end of a pier, with still water and distant mountains."><span class="expand" aria-hidden="true">+</span></div>
-            <div class="caption"><div><p class="location">Hardanger, Norway</p><h2>Tidal Sauna</h2></div><span class="kind">Bathing house</span></div>
-          </a>
-          <p class="notes" hidden>A narrow pier sets the pace of the approach. At its end, a small gabled room frames a single view across the fjord. Vertical boards give the building a dark outline against the water.</p>
-        </article>
-        <article class="project" id="lee-shelter">
-          <a class="project-link" href="assets/lee-shelter.svg" aria-label="View drawing and project notes for Lee Shelter">
-            <div class="sheet"><img class="drawing technical" src="assets/lee-shelter.svg" width="720" height="440" alt="Section through a folded timber roof, a sheltered bench and a glazed wall above uneven bedrock."><span class="expand" aria-hidden="true">+</span></div>
-            <div class="caption"><div><p class="location">Lista, Norway</p><h2>Lee Shelter</h2></div><span class="kind">Section</span></div>
-          </a>
-          <p class="notes" hidden>The roof tilts up over the bench and falls toward the glazing. In section, the short supports show how the floor bridges the uneven rock.</p>
-        </article>
-        <article class="project" id="court-house">
-          <a class="project-link" href="assets/court-house.svg" aria-label="View drawing and project notes for Courtyard House">
-            <div class="sheet"><img class="drawing technical" src="assets/court-house.svg" width="720" height="440" alt="Plan of a U-shaped timber house with two bedroom wings facing a planted court."><span class="expand" aria-hidden="true">+</span></div>
-            <div class="caption"><div><p class="location">Fosen, Norway</p><h2>Courtyard House</h2></div><span class="kind">Plan</span></div>
-          </a>
-          <p class="notes" hidden>Two sleeping wings flank an open court. The living room joins them across the head of the plan, where a long window looks back into the garden.</p>
-        </article>
-      </div>
+      </article>
+      <article class="assembly line-study" id="lee-shelter" aria-labelledby="lee-shelter-heading">
+        <div class="assembly-inner">
+          <div class="assembly-copy">
+            <p class="eyebrow"><span class="rule"></span>Cross-section</p>
+            <h2 id="lee-shelter-heading">Lee <em>Shelter</em></h2>
+            <p class="location">Lista, Norway</p>
+            <p class="assembly-note">The roof tilts up over the bench and falls toward the glazing. Short supports bridge the uneven rock beneath the floor.</p>
+            <p class="scroll-cue" hidden>Scroll to assemble</p>
+          </div>
+          <figure class="assembly-plate">
+            <svg class="assembly-drawing" viewBox="0 0 720 440" role="img" aria-labelledby="lee-shelter-description">
+              <title id="lee-shelter-description">A folded timber roof, sheltered bench and glazed wall above uneven bedrock.</title>
+              <use class="layer layer-one" href="assets/lee-shelter.svg?v=plates#rock"/>
+              <use class="layer layer-two" href="assets/lee-shelter.svg?v=plates#room"/>
+              <use class="layer layer-three" href="assets/lee-shelter.svg?v=plates#roof"/>
+            </svg>
+            <figcaption><span>Coastal shelter</span><a class="finished" href="assets/lee-shelter.svg">View finished drawing</a></figcaption>
+            <ol class="parts" aria-label="Drawing sequence"><li>Bedrock</li><li>Room</li><li>Roof</li></ol>
+          </figure>
+        </div>
+      </article>
+      <article class="assembly line-study" id="court-house" aria-labelledby="court-house-heading">
+        <div class="assembly-inner">
+          <div class="assembly-copy">
+            <p class="eyebrow"><span class="rule"></span>Ground-floor plan</p>
+            <h2 id="court-house-heading">Courtyard <em>House</em></h2>
+            <p class="location">Fosen, Norway</p>
+            <p class="assembly-note">Two sleeping wings flank an open court. A long window in the living room looks back into the garden.</p>
+            <p class="scroll-cue" hidden>Scroll to assemble</p>
+          </div>
+          <figure class="assembly-plate">
+            <svg class="assembly-drawing" viewBox="0 0 720 440" role="img" aria-labelledby="court-house-description">
+              <title id="court-house-description">Two bedroom wings and a living room wrap three sides of a planted courtyard.</title>
+              <use class="layer layer-one" href="assets/court-house.svg?v=plates#landscape"/>
+              <use class="layer layer-two" href="assets/court-house.svg?v=plates#walls"/>
+              <use class="layer layer-three" href="assets/court-house.svg?v=plates#fittings"/>
+            </svg>
+            <figcaption><span>Courtyard dwelling</span><a class="finished" href="assets/court-house.svg">View finished drawing</a></figcaption>
+            <ol class="parts" aria-label="Drawing sequence"><li>Site</li><li>Walls</li><li>Fittings</li></ol>
+          </figure>
+        </div>
+      </article>
     </section>
     <section id="studio" class="studio" aria-labelledby="studio-title">
       <h2 class="eyebrow" id="studio-title"><span class="rule"></span>Studio note</h2>

@@ -2,11 +2,11 @@
 
 [Open the portfolio](https://ysyayla11.github.io/atelier-sund-portfolio/)
 
-A mobile-friendly architecture portfolio for a fictional Norwegian practice. Five unbuilt timber studies. Scroll through the Slipway Boathouse assembly, then open any of the four archive drawings to read its project note. Reduced-motion visitors see the completed boathouse.
+A mobile-friendly architecture portfolio for a fictional Norwegian practice. Five unbuilt timber studies. Each project assembles in three stages as you scroll. Use the project index to jump to a study, or open its finished drawing. Reduced-motion visitors see all five completed drawings immediately.
 
 ## Editing
 
-Edit the project titles, descriptions and alternative text in `index.html`. The two perspective drawings have responsive WebP sizes. The section, plan and layered boathouse axonometric are SVG files in `assets/`. The assembly uses the deck, frame and roof groups of `slipway.svg`, with CSS transforms driven by scroll position. The site uses plain HTML, CSS and JavaScript. GitHub Pages serves the root of the main branch.
+Edit the project titles, descriptions and alternative text in `index.html`. The two perspective drawings have responsive WebP sizes. The section, plan and layered boathouse axonometric are SVG files in `assets/`. The two perspectives separate the original WebP illustrations into site, wall and roof silhouettes with SVG masks and clipping paths. The vector studies reference individual SVG groups. CSS transforms and opacity follow the three scroll stages. The site uses plain HTML, CSS and JavaScript. GitHub Pages serves the root of the main branch.
 
 ## Design references
 

@@ -1,16 +1,16 @@
 const dialog = document.querySelector('dialog');
 const image = dialog.querySelector('.viewer-image');
 
-for (const link of document.querySelectorAll('.project-link')) {
+for (const link of document.querySelectorAll('.finished')) {
   link.addEventListener('click', (event) => {
     if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const project = link.closest('.project');
+    const project = link.closest('.assembly');
     image.src = link.href;
-    image.alt = link.querySelector('img').alt;
+    image.alt = project.querySelector('.assembly-drawing title').textContent;
     dialog.querySelector('h2').textContent = project.querySelector('h2').textContent;
     dialog.querySelector('.location').textContent = project.querySelector('.location').textContent;
-    dialog.querySelector('.viewer-notes').textContent = project.querySelector('.notes').textContent;
+    dialog.querySelector('.viewer-notes').textContent = project.querySelector('.assembly-note').textContent;
     dialog.showModal();
     dialog.scrollTop = 0;
   });
@@ -24,47 +24,65 @@ dialog.addEventListener('click', (event) => {
       event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
 });
 
-const assembly = document.querySelector('.assembly');
-const panel = assembly.querySelector('.assembly-inner');
-const cue = assembly.querySelector('.scroll-cue');
+const studies = [...document.querySelectorAll('.assembly')].map(element => ({
+  element,
+  panel: element.querySelector('.assembly-inner'),
+  cue: element.querySelector('.scroll-cue'),
+  pinned: false,
+  pinTop: 0,
+  lastProgress: null
+}));
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const steps = ['one', 'two', 'three'];
+const clamp = value => Math.max(0, Math.min(1, value));
 let frameRequest = 0;
-let pinTop = 0;
 
-function drawAssembly() {
+function drawStudies() {
   frameRequest = 0;
-  if (!assembly.classList.contains('is-moving')) return;
-  const travel = assembly.offsetHeight - panel.offsetHeight;
-  const progress = (pinTop - assembly.getBoundingClientRect().top) / travel;
-  // Overlap adjacent steps so each joint settles as the next piece starts moving.
-  for (const [part, start, end] of [['deck', 0, .35], ['frame', .23, .68], ['roof', .52, .96]]) {
-    const t = Math.max(0, Math.min(1, (progress - start) / (end - start)));
-    assembly.style.setProperty('--' + part, 1 - t * t * (3 - 2 * t));
+  if (reducedMotion.matches) return;
+  const viewport = document.documentElement.clientHeight;
+  for (const study of studies) {
+    const {element, panel, pinned, pinTop} = study;
+    const bounds = element.getBoundingClientRect();
+    const progress = clamp(pinned
+      ? (pinTop - bounds.top) / Math.max(1, element.offsetHeight - panel.offsetHeight - 2)
+      : (viewport * .8 - bounds.top) / Math.max(1, bounds.height * .75));
+    if (progress === study.lastProgress) continue;
+    study.lastProgress = progress;
+    steps.forEach((name, index) => {
+      const local = clamp(progress * 3 - index);
+      const eased = local * local * (3 - 2 * local);
+      element.style.setProperty('--' + name, 1 - eased);
+    });
+    element.classList.toggle('complete', progress === 1);
   }
 }
 
 function scheduleDrawing() {
-  if (!frameRequest) frameRequest = requestAnimationFrame(drawAssembly);
+  if (!frameRequest) frameRequest = requestAnimationFrame(drawStudies);
 }
 
-function sizeAssembly() {
-  cue.hidden = reducedMotion.matches;
-  assembly.classList.toggle('is-moving', !reducedMotion.matches);
-  const space = document.documentElement.clientHeight - panel.offsetHeight;
-  // Short landscape screens and enlarged text still get the complete plate.
-  if (space < 12 || reducedMotion.matches) {
-    assembly.classList.remove('is-moving');
-    cue.hidden = true;
-    for (const part of ['deck', 'frame', 'roof']) assembly.style.removeProperty('--' + part);
-    return;
+function sizeStudies() {
+  for (const study of studies) {
+    const {element, panel, cue} = study;
+    element.classList.toggle('is-moving', !reducedMotion.matches);
+    cue.hidden = reducedMotion.matches;
+    const space = document.documentElement.clientHeight - panel.offsetHeight;
+    study.pinned = !reducedMotion.matches && space >= 12;
+    study.pinTop = Math.min(56, Math.max(0, Math.floor(space / 2)));
+    study.lastProgress = null;
+    element.classList.toggle('pinned', study.pinned);
+    element.style.setProperty('--pin-top', study.pinTop + 'px');
+    if (reducedMotion.matches) {
+      for (const name of steps) element.style.removeProperty('--' + name);
+      element.classList.add('complete');
+    }
   }
-  pinTop = Math.min(56, Math.floor(space / 2));
-  assembly.style.setProperty('--pin-top', pinTop + 'px');
-  drawAssembly();
+  drawStudies();
 }
 
-sizeAssembly();
-document.fonts.ready.then(sizeAssembly);
-window.addEventListener('resize', sizeAssembly);
-reducedMotion.addEventListener('change', sizeAssembly);
+sizeStudies();
+document.fonts.ready.then(sizeStudies);
+window.addEventListener('resize', sizeStudies);
+reducedMotion.addEventListener('change', sizeStudies);
 window.addEventListener('scroll', scheduleDrawing, { passive: true });
