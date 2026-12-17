@@ -30,72 +30,58 @@ dialog.addEventListener('click', (event) => {
       event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
 });
 
-const studies = [...document.querySelectorAll('.assembly')].map(element => ({
-  element,
-  panel: element.querySelector('.assembly-inner'),
-  cue: element.querySelector('.scroll-cue'),
-  pinned: false,
-  pinTop: 0,
-  lastProgress: null
-}));
+// The drawing must stay in view long enough to read before its layers move.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const steps = ['one', 'two', 'three'];
-const clamp = value => Math.max(0, Math.min(1, value));
-let frameRequest = 0;
+const papers = document.querySelectorAll('.assembly .paper');
 
-function drawStudies() {
-  frameRequest = 0;
-  if (reducedMotion.matches) return;
-  const viewport = document.documentElement.clientHeight;
-  const scrollLimit = document.scrollingElement.scrollHeight - viewport;
-  const scrollPosition = window.scrollY;
-  for (const study of studies) {
-    const {element, panel, pinned, pinTop} = study;
-    const bounds = element.getBoundingClientRect();
-    const top = scrollPosition + bounds.top;
-    const start = top - (pinned ? pinTop : viewport * .8);
-    const distance = pinned ? element.offsetHeight - panel.offsetHeight - 2 : bounds.height * .75;
-    const end = Math.min(start + distance, scrollLimit);
-    // On tall screens the footer can enter view before the last panel unpins.
-    // Start earlier if necessary, and leave time to see the assembled floor plan.
-    const last = study === studies[studies.length - 1];
-    const from = last ? Math.max(0, Math.min(start, end - viewport * .35)) : start;
-    const finish = last ? end - Math.max(0, end - from) * .12 : end;
-    const progress = finish > from ? clamp((scrollPosition - from) / (finish - from)) : 1;
-    if (progress === study.lastProgress) continue;
-    study.lastProgress = progress;
-    steps.forEach((name, index) => {
-      const local = clamp(progress * 3 - index);
-      const eased = local * local * (3 - 2 * local);
-      element.style.setProperty('--' + name, 1 - eased);
-    });
+function watchDrawing(paper) {
+  const project = paper.closest('.assembly');
+  let timer;
+
+  function finish() {
+    clearTimeout(timer);
+    project.classList.remove('waiting', 'assembling');
   }
-}
 
-function scheduleDrawing() {
-  if (!frameRequest) frameRequest = requestAnimationFrame(drawStudies);
-}
-
-function sizeStudies() {
-  for (const study of studies) {
-    const {element, panel, cue} = study;
-    element.classList.toggle('is-moving', !reducedMotion.matches);
-    cue.hidden = reducedMotion.matches;
-    const space = document.documentElement.clientHeight - panel.offsetHeight;
-    study.pinned = !reducedMotion.matches && space >= 12;
-    study.pinTop = Math.min(56, Math.max(0, Math.floor(space / 2)));
-    study.lastProgress = null;
-    element.classList.toggle('pinned', study.pinned);
-    element.style.setProperty('--pin-top', study.pinTop + 'px');
-    if (reducedMotion.matches) {
-      for (const name of steps) element.style.removeProperty('--' + name);
+  function playWhenReady(previousTop) {
+    const top = paper.getBoundingClientRect().top;
+    // A quick swipe can cross several projects. Animate the one it lands on.
+    if (Math.abs(top - previousTop) > window.innerHeight * .34) {
+      timer = setTimeout(() => playWhenReady(top), 100);
+      return;
     }
+    project.classList.replace('waiting', 'assembling');
   }
-  drawStudies();
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      clearTimeout(timer);
+      if (entry.intersectionRatio < .15) {
+        // Re-arm near the edge so small reversals never restart a visible drawing.
+        finish();
+        project.classList.add('waiting');
+      } else if (entry.intersectionRatio >= .5 && project.classList.contains('waiting')) {
+        timer = setTimeout(() => playWhenReady(entry.boundingClientRect.top), 100);
+      }
+    }
+  }, { threshold: [.15, .5] });
+
+  function updateMotion() {
+    observer.disconnect();
+    finish();
+    if (reducedMotion.matches) return;
+    project.classList.add('waiting');
+    observer.observe(paper);
+  }
+
+  project.addEventListener('animationend', event => {
+    if (event.target.classList.contains('p3')) finish();
+  });
+  project.addEventListener('click', finish);
+  reducedMotion.addEventListener('change', updateMotion);
+  updateMotion();
 }
 
-sizeStudies();
-document.fonts.ready.then(sizeStudies);
-window.addEventListener('resize', sizeStudies);
-reducedMotion.addEventListener('change', sizeStudies);
-window.addEventListener('scroll', scheduleDrawing, { passive: true });
+if ('IntersectionObserver' in window) {
+  for (const paper of papers) watchDrawing(paper);
+}

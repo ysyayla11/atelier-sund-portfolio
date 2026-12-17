@@ -56,11 +56,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* The section supplies scroll distance while the drawing remains in view. */
 .assembly {
-  --one: 0;
-  --two: 0;
-  --three: 0;
   border-block: 1px solid var(--line);
   background: #e9ede3;
 }
@@ -71,8 +67,6 @@ body:has(dialog[open]){overflow:hidden}
   gap: clamp(1rem, 3vw, 4rem);
   padding: clamp(1.5rem, 3.5vw, 4rem);
 }
-.assembly.pinned::after { content: ''; display: block; height: 85svh; }
-.assembly.pinned .assembly-inner { position: sticky; top: var(--pin-top); }
 .assembly-copy h2 {
   font: 400 clamp(3.2rem, 5.4vw, 6.3rem)/.99 var(--serif);
   letter-spacing: -.035em;
@@ -81,60 +75,17 @@ body:has(dialog[open]){overflow:hidden}
 .assembly-copy h2 em { display: block; }
 .assembly-copy em { font-weight: 400; }
 .assembly-note { margin-top: 1.4rem; max-width: 28ch; color: var(--quiet); }
-.scroll-cue { margin-top: 1.8rem; font-size: .875rem; }
-.scroll-cue::before {
-  content: ''; display: inline-block; width: .5rem; height: .5rem;
-  border: solid currentColor; border-width: 0 1px 1px 0;
-  transform: translateY(-.15rem) rotate(45deg); margin-right: .7rem;
-}
-.assembly-plate { margin: 0; min-width: 0; }
-.assembly-drawing { display: block; width: 100%; height: auto; max-height: 52svh; }
-
-
-
-.assembly-plate figcaption {
-  display: flex; justify-content: space-between; gap: .6rem;
-  align-items: center; padding: .6rem 0; border-top: 1px solid #9da89b; font-size: .85rem;
-}
-.assembly-plate figcaption a {
-  text-decoration: underline; text-underline-offset: .22em;
-  padding: .4rem 0;
-}
 .parts { display: none; margin: 0; padding: 0; list-style: none; }
-.is-moving .parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .65rem; }
-.parts li { position: relative; padding-top: .4rem; font-size: .75rem; color: var(--quiet); }
-.parts li::before, .parts li::after {
-  content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: #bdc8ba;
-}
-.parts li::after { background: #536d59; transform-origin: left; }
-.parts li:nth-child(1)::after { transform: scaleX(calc(1 - var(--one))); }
-.parts li:nth-child(2)::after { transform: scaleX(calc(1 - var(--two))); }
-.parts li:nth-child(3)::after { transform: scaleX(calc(1 - var(--three))); }
 @media (max-width: 700px) {
   .assembly-inner { grid-template-columns: 1fr; gap: .45rem; padding: 1.2rem .9rem; }
   .assembly-copy h2 { font-size: clamp(2.55rem, 8vw, 3.4rem); margin: .55rem 0 .35rem; }
   .assembly-copy h2 em { display: inline; }
   .assembly-copy em { margin-left: .12em; }
   .assembly-note { margin-top: .55rem; max-width: 45ch; }
-  .scroll-cue { margin-top: .55rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .assembly.pinned::after { display: none; }
-  .assembly.pinned .assembly-inner { position: static; }
-  .assembly-drawing use { transform: none; }
-  .scroll-cue, .is-moving .parts { display: none; margin: 0; padding: 0; list-style: none; }
-}
-
 .study-index { display: flex; flex-wrap: wrap; gap: .2rem clamp(1rem, 2.7vw, 3rem); margin: 0 0 1.2rem; border-top: 1px solid var(--line); padding-top: .4rem; }
 .study-index a { font-size: .9rem; }
 .assembly + .assembly { margin-top: clamp(2.5rem, 5vw, 5rem); }
-
-
-
-
-
-
-
 
 @media (max-width: 700px) {
   .study-index { gap: 0 1.1rem; }
@@ -158,13 +109,60 @@ body:has(dialog[open]){overflow:hidden}
 .paper{overflow:hidden}
 .drawing{display:block;width:100%;height:min(51svh,34rem)}
 .technical-plate figcaption{border-top:1px solid #d3d8cb;font-size:.83rem;padding:.45rem 0;color:var(--quiet)}
-.technical-plate .parts{margin-bottom:.65rem}
-.assembly .p1{transform:translateY(calc(2px * var(--one)));opacity:calc(1 - .30 * var(--one))}
-.assembly .p2{transform:translateY(calc(-3.5px * var(--two)));opacity:calc(1 - .13 * var(--two))}
-.assembly .p3{transform:translateY(calc(-5.5px * var(--three)));opacity:calc(1 - .52 * var(--three))}
 #drawing-title{font:400 clamp(1.4rem,2.4vw,2.2rem) var(--serif)}
 .viewer-art{width:100%;background:#faf9f3}.viewer-art svg{height:min(70dvh,42rem)}
 .viewer-notes{padding:1rem 1.3rem}
 .sheet-link{display:inline-block;margin-top:1.1rem;text-decoration:underline;text-underline-offset:.25em}
 @media(max-width:700px){.drawing{height:clamp(13rem,35svh,22rem)}.assembly-inner{padding-inline:.7rem}.technical-plate{padding-inline:.6rem}.view-switch button,.finished{font-size:.82rem}.view-switch{gap:0}.viewer-art svg{height:auto}}
-@media(prefers-reduced-motion:reduce){.assembly .pass{transform:none;opacity:1}}
+
+/* Each drawing settles in three overlapping passes as it enters the viewport. */
+@media (prefers-reduced-motion: no-preference) {
+  .assembly .parts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .65rem;
+    margin-bottom: .65rem;
+  }
+  .parts li {
+    position: relative;
+    padding-top: .4rem;
+    font-size: .75rem;
+    color: var(--quiet);
+  }
+  .parts li::before, .parts li::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: #bdc8ba;
+  }
+  .parts li::after {
+    background: #536d59;
+    transform-origin: left;
+  }
+  .p1, .parts li:nth-child(1) { --delay: 0ms; }
+  .p2, .parts li:nth-child(2) { --delay: 190ms; }
+  .p3, .parts li:nth-child(3) { --delay: 380ms; }
+  .p1 { --offset: 3px; --start-opacity: .55; }
+  .p2 { --offset: -5px; --start-opacity: .40; }
+  .p3 { --offset: -7px; --start-opacity: .15; }
+  .waiting .pass {
+    transform: translateY(var(--offset));
+    opacity: var(--start-opacity);
+  }
+  .waiting .parts li::after { transform: scaleX(0); }
+  .assembling .pass {
+    animation: assemble 560ms cubic-bezier(.22, .68, .24, 1) var(--delay) backwards;
+  }
+  .assembling .parts li::after {
+    animation: progress 560ms ease-out var(--delay) backwards;
+  }
+  @keyframes assemble {
+    from { transform: translateY(var(--offset)); opacity: var(--start-opacity); }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
